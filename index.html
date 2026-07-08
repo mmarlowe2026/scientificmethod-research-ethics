@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Module 1: Scientific Thinking and Research Basics</title>
+
+  <style>
+    :root {
+      --navy: #12395b;
+      --blue: #1f6f9f;
+      --teal: #0f8b8d;
+      --light-teal: #e7f7f7;
+      --light-blue: #eef6fb;
+      --cream: #fffdf7;
+      --gray: #4a4a4a;
+      --border: #d8e4ea;
+      --white: #ffffff;
+      --focus: #ffbf47;
+      --green: #1b7f3a;
+      --red: #a83232;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--teal));
+      color: var(--white);
+      padding: 36px 24px;
+      border-radius: 0 0 24px 24px;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+    }
+
+    header p {
+      max-width: 900px;
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .accessibility-note {
+      background: var(--light-blue);
+      border-left: 6px solid var(--blue);
+      padding: 16px;
+      margin: 24px 0;
+      border-radius: 8px;
+    }
+
+    .progress-wrapper {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      background: #e9eef2;
+      border-radius: 999px;
+      overflow: hidden;
+      height: 18px;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      width: 0%;
+      background: var(--teal);
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 24px 0;
+    }
+
+    nav a {
+      color: var(--navy);
+      background: var(--white);
+      border: 2px solid var(--blue);
+      padding: 10px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      background: var(--light-teal);
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    section {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    h2 {
+      color: var(--navy);
+      margin-top: 0;
+      border-bottom: 3px solid var(--light-teal);
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      color: var(--blue);
+    }
+
+    .definition-box {
+      background: var(--light-teal);
+      border-left: 6px solid var(--teal);
+      padding: 18px;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      margin: 18px 0;
+    }
+
+    .warning-box {
+      background: #fff5e6;
+      border-left: 6px solid #b26b00;
+      padding: 18px;
+      border-radius: 8px;
+      margin: 18px 0;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .card {
+      background: var(--light-blue);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+    }
+
+    .method-steps {
+      counter-reset: step-counter;
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .method-steps li {
+      counter-increment: step-counter;
+      background: var(--light-blue);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 16px 16px 64px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .method-steps li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    details {
+      background: var(--light-blue);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+      color: var(--navy);
+    }
+
+    summary:focus {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    button {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 11px 14px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    button:hover,
+    button:focus {
+      background: var(--blue);
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .secondary-button {
+      background: var(--teal);
+    }
+
+    .quiz-question {
+      background: var(--light-blue);
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 8px 0;
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--border);
+    }
+
+    .quiz-option:hover,
+    .quiz-option:focus {
+      background: var(--light-teal);
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #f5f5f5;
+      border-left: 5px solid var(--blue);
+      min-height: 48px;
+    }
+
+    .correct {
+      border-left: 6px solid var(--green);
+      background: #edf8ef;
+    }
+
+    .incorrect {
+      border-left: 6px solid var(--red);
+      background: #fff1f1;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      border: 1px solid var(--border);
+      padding: 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .comparison-table th {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .comparison-table tr:nth-child(even) td {
+      background: var(--light-blue);
+    }
+
+    .reflection-box {
+      width: 100%;
+      min-height: 130px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 1rem;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.5rem;
+      }
+
+      .container {
+        padding: 14px;
+      }
+
+      section {
+        padding: 18px;
+      }
+
+      .comparison-table,
+      .comparison-table thead,
+      .comparison-table tbody,
+      .comparison-table th,
+      .comparison-table td,
+      .comparison-table tr {
+        display: block;
+      }
+
+      .comparison-table th {
+        margin-top: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <h1>Module 1: Scientific Thinking and Research Basics</h1>
+      <p>
+        Learn how to separate pseudopsychology from scientific psychology, use critical thinking, compare research methods, and identify ethical protections in psychological research.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="accessibility-note">
+      <strong>Accessibility note:</strong> This interactive page uses clear headings, high contrast, keyboard-friendly buttons, and plain text alternatives. It does not use color alone to communicate meaning.
+    </div>
+
+    <div class="progress-wrapper" aria-live="polite">
+      <strong>Your progress on this page:</strong>
+      <span id="progressText">0 of 5 sections explored</span>
+      <div class="progress-bar" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <nav aria-label="Module 1 page navigation">
+      <a href="#pseudopsychology">Pseudopsychology</a>
+      <a href="#scientific-method">Scientific Method</a>
+      <a href="#research-basics">Research Basics</a>
+      <a href="#research-methods">Research Methods</a>
+      <a href="#ethics">Ethical Issues</a>
+      <a href="#practice">Practice Check</a>
+      <a href="#reflection">Reflection</a>
+    </nav>
+
+    <section id="pseudopsychology" data-section="1">
+      <h2>1. Pseudopsychology vs. Scientific Psychology</h2>
+
+      <div class="definition-box">
+        <strong>Pseudopsychology</strong> is any approach to explaining or predicting behavior and events that may appear to be psychology but is not supported by empirical, objective evidence.
+      </div>
+
+      <p>
+        Pseudopsychology can be appealing because it often sounds simple, personal, or confident. However, a claim is not scientific just because it sounds psychological.
+        Scientific psychology requires evidence, careful observation, and methods that allow others to test or repeat findings.
+      </p>
+
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th scope="col">Pseudopsychology</th>
+            <th scope="col">Scientific Psychology</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Relies on unsupported claims or personal belief.</td>
+            <td>Relies on empirical, objective evidence.</td>
+          </tr>
+          <tr>
+            <td>May avoid questioning, testing, or revising ideas.</td>
+            <td>Uses critical thinking and accepts revision when evidence changes.</td>
+          </tr>
+          <tr>
+            <td>Often uses vague explanations that are hard to test.</td>
+            <td>Uses clear questions, measurable variables, and systematic methods.</td>
+          </tr>
+          <tr>
+            <td>May ignore bias or cherry-pick examples.</td>
+            <td>Looks for hidden values, bias, alternative explanations, and stronger evidence.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <details>
+        <summary>Why does this matter?</summary>
+        <p>
+          Psychology affects real decisions about education, health, parenting, relationships, therapy, work, and social behavior.
+          If we accept unsupported claims, we may misunderstand people or make poor decisions. Scientific thinking helps us evaluate claims more carefully.
+        </p>
+      </details>
+
+      <button onclick="markComplete(1)">Mark this section complete</button>
+    </section>
+
+    <section id="critical-thinking" data-section="2">
+      <h2>2. Critical Thinking: Thinking Smarter</h2>
+
+      <p>
+        <strong>Critical thinking</strong> is the process of weighing evidence, combining information, and deciding how each piece contributes to the bigger picture.
+        Critical thinking is an important part of psychology and all scientific fields.
+      </p>
+
+      <div class="warning-box">
+        <strong>Key idea:</strong> Critical thinking does not mean rejecting every claim. It means not accepting information automatically. Instead, we examine the evidence, consider bias, and draw informed conclusions.
+      </div>
+
+      <h3>Critical thinkers ask:</h3>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3>What evidence supports this?</h3>
+          <p>Look for reliable evidence rather than popularity, personal stories, or strong opinions alone.</p>
+        </article>
+
+        <article class="card">
+          <h3>Could there be bias?</h3>
+          <p>Consider hidden values, assumptions, conflicts of interest, and selective reporting.</p>
+        </article>
+
+        <article class="card">
+          <h3>Are there other explanations?</h3>
+          <p>Do not assume the first explanation is the best one. Consider alternative causes or interpretations.</p>
+        </article>
+
+        <article class="card">
+          <h3>Is the conclusion reasonable?</h3>
+          <p>Use the available evidence to reach a careful, informed conclusion.</p>
+        </article>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Quick check:</strong> A social media post claims, “People with messy desks are always more creative.” What is the best critical thinking response?</p>
+        <button class="quiz-option" onclick="criticalFeedback(false)">Believe it because it sounds true.</button>
+        <button class="quiz-option" onclick="criticalFeedback(false)">Reject it immediately because it came from social media.</button>
+        <button class="quiz-option" onclick="criticalFeedback(true)">Ask what evidence supports the claim and whether there are other explanations.</button>
+        <button class="quiz-option" onclick="criticalFeedback(false)">Assume it applies to everyone.</button>
+        <div class="feedback" id="criticalFeedback">Choose an answer.</div>
+      </div>
+
+      <button onclick="markComplete(2)">Mark this section complete</button>
+    </section>
+
+    <section id="scientific-method" data-section="3">
+      <h2>3. The Scientific Method</h2>
+
+      <p>
+        Psychologists use the scientific method to conduct research. The scientific method is not a one-time checklist. It is a continuing cycle of exploration, careful observation,
+        critical thinking, data collection, analysis, and new questions.
+      </p>
+
+      <h3>The five basic steps</h3>
+
+      <ol class="method-steps">
+        <li>
+          <strong>Develop a research question.</strong>
+          <br />
+          Researchers begin with a question about behavior or mental processes.
+        </li>
+
+        <li>
+          <strong>Formulate a hypothesis.</strong>
+          <br />
+          A hypothesis is a testable prediction about what the researcher expects to find.
+        </li>
+
+        <li>
+          <strong>Design a study and collect data.</strong>
+          <br />
+          Researchers choose a method, identify participants, measure variables, and gather evidence.
+        </li>
+
+        <li>
+          <strong>Analyze the data.</strong>
+          <br />
+          Researchers examine the results to determine what the evidence suggests.
+        </li>
+
+        <li>
+          <strong>Publish the findings.</strong>
+          <br />
+          Researchers share their results so others can review, question, replicate, or build on the work.
+        </li>
+      </ol>
+
+      <button onclick="markComplete(3)">Mark this section complete</button>
+    </section>
+
+    <section id="research-basics" data-section="4">
+      <h2>4. Research Basics: Population and Sample</h2>
+
+      <p>
+        When evaluating the quality of a research study, it is important to understand who the researcher wanted to study and how participants were selected.
+      </p>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3>Population</h3>
+          <p>
+            A population includes all members of an identified group that a researcher is interested in studying.
+          </p>
+          <p><strong>Example:</strong> All first-year college students in North Carolina.</p>
+        </article>
+
+        <article class="card">
+          <h3>Sample</h3>
+          <p>
+            A sample is a smaller subset of the population that actually participates in the study.
+          </p>
+          <p><strong>Example:</strong> 300 first-year college students selected for a study.</p>
+        </article>
+
+        <article class="card">
+          <h3>Random Sample</h3>
+          <p>
+            A random sample gives every member of the population an equal chance of being selected.
+          </p>
+          <p><strong>Why it matters:</strong> Random sampling increases the chance that the sample represents the population well.</p>
+        </article>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Quick check:</strong> A researcher wants to study all PSY-150 students at a college but surveys only 80 students. What are the 80 students called?</p>
+        <button class="quiz-option" onclick="sampleFeedback(false)">Population</button>
+        <button class="quiz-option" onclick="sampleFeedback(true)">Sample</button>
+        <button class="quiz-option" onclick="sampleFeedback(false)">Hypothesis</button>
+        <button class="quiz-option" onclick="sampleFeedback(false)">Variable</button>
+        <div class="feedback" id="sampleFeedback">Choose an answer.</div>
+      </div>
+
+      <button onclick="markComplete(4)">Mark this section complete</button>
+    </section>
+
+    <section id="research-methods">
+      <h2>5. Research Methods</h2>
+
+      <p>
+        Psychologists use different research methods depending on the question being asked. Some methods describe behavior, some identify relationships, and some test cause and effect.
+      </p>
+
+      <details>
+        <summary>Descriptive Research</summary>
+        <p>
+          Descriptive research is used to describe and explore a phenomenon. It is especially useful when studying new or less understood topics.
+          Descriptive research cannot establish cause-and-effect relationships.
+        </p>
+        <p>
+          Common descriptive methods include naturalistic observation, case studies, and surveys.
+        </p>
+      </details>
+
+      <details>
+        <summary>Naturalistic Observation</summary>
+        <p>
+          In naturalistic observation, researchers observe behavior in a natural setting without trying to change the situation.
+        </p>
+        <p>
+          <strong>Example:</strong> Observing how students interact in a campus study area.
+        </p>
+      </details>
+
+      <details>
+        <summary>Case Study</summary>
+        <p>
+          A case study is an in-depth investigation of one person, group, or situation.
+        </p>
+        <p>
+          <strong>Example:</strong> Studying one person with a rare memory condition.
+        </p>
+      </details>
+
+      <details>
+        <summary>Survey Method</summary>
+        <p>
+          Surveys ask participants questions about behaviors, beliefs, attitudes, or experiences.
+        </p>
+        <p>
+          <strong>Example:</strong> Asking students about sleep habits and study routines.
+        </p>
+      </details>
+
+      <details>
+        <summary>Correlational Method</summary>
+        <p>
+          The correlational method examines relationships among variables. A correlation shows a link between variables, but it does not prove that one variable causes the other.
+        </p>
+        <p>
+          A correlation is represented by a correlation coefficient, which shows the strength and direction of the relationship.
+        </p>
+      </details>
+
+      <details>
+        <summary>Experimental Method</summary>
+        <p>
+          The experimental method is used to test cause-and-effect relationships. Experiments include independent and dependent variables.
+        </p>
+        <p>
+          The <strong>independent variable</strong> is the variable manipulated by the researcher. The <strong>dependent variable</strong> is the outcome measured by the researcher.
+        </p>
+        <p>
+          A well-designed experiment keeps other factors constant so researchers can determine whether the manipulation caused a change in the outcome.
+        </p>
+      </details>
+
+      <h3>Research method comparison</h3>
+
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th scope="col">Method</th>
+            <th scope="col">Main Purpose</th>
+            <th scope="col">Can it show cause and effect?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Descriptive Research</td>
+            <td>Describe or explore a phenomenon.</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td>Correlational Research</td>
+            <td>Examine relationships among variables.</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td>Experimental Research</td>
+            <td>Test whether one variable causes a change in another variable.</td>
+            <td>Yes, when well-designed</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="quiz-question">
+        <p><strong>Scenario:</strong> A psychologist randomly assigns students to either study with music or study in silence, then compares their test scores. Which method is this?</p>
+        <button class="quiz-option" onclick="methodFeedback(false)">Survey</button>
+        <button class="quiz-option" onclick="methodFeedback(false)">Case study</button>
+        <button class="quiz-option" onclick="methodFeedback(false)">Correlational method</button>
+        <button class="quiz-option" onclick="methodFeedback(true)">Experimental method</button>
+        <div class="feedback" id="methodFeedback">Choose an answer.</div>
+      </div>
+    </section>
+
+    <section id="ethics" data-section="5">
+      <h2>6. Ethical Issues in Psychological Research</h2>
+
+      <p>
+        Researchers must follow ethical guidelines to protect participants and promote responsible research. These guidelines help psychologists avoid harm,
+        safeguard the welfare of humans and animals, understand their responsibilities to society and community, maintain accuracy, and respect human dignity.
+      </p>
+
+      <div class="definition-box">
+        An <strong>Institutional Review Board, or IRB</strong>, is a committee that reviews proposed research studies to make sure they meet ethical guidelines and protect the rights and welfare of participants.
+      </div>
+
+      <h3>Key protections for participants</h3>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3>Informed Consent</h3>
+          <p>
+            Participants must be told important information about the study before agreeing to participate.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Right to Withdraw</h3>
+          <p>
+            Participants must be told they can leave the study at any time.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Confidentiality</h3>
+          <p>
+            Personal data must be protected and kept confidential.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Debriefing</h3>
+          <p>
+            If deception is used, participants must be debriefed afterward and told the true purpose of the study.
+          </p>
+        </article>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Quick check:</strong> A study uses deception so participants do not know the full purpose of the research during the study. What must researchers do afterward?</p>
+        <button class="quiz-option" onclick="ethicsFeedback(false)">Never tell participants the truth.</button>
+        <button class="quiz-option" onclick="ethicsFeedback(false)">Ignore the issue if the study went well.</button>
+        <button class="quiz-option" onclick="ethicsFeedback(true)">Debrief participants and explain the true purpose of the study.</button>
+        <button class="quiz-option" onclick="ethicsFeedback(false)">Publish findings without review.</button>
+        <div class="feedback" id="ethicsFeedback">Choose an answer.</div>
+      </div>
+
+      <button onclick="markComplete(5)">Mark this section complete</button>
+    </section>
+
+    <section id="practice">
+      <h2>7. Practice Check</h2>
+
+      <p>
+        Use these practice questions to review the major ideas from this page.
+      </p>
+
+      <div class="quiz-question">
+        <p><strong>Question 1:</strong> Which statement best describes pseudopsychology?</p>
+        <button class="quiz-option" onclick="quizFeedback(true, 'q1')">It appears to explain behavior but is not supported by empirical, objective evidence.</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q1')">It is psychology that uses experiments.</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q1')">It is another name for critical thinking.</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q1')">It is research approved by an IRB.</button>
+        <div class="feedback" id="q1">Choose an answer.</div>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Question 2:</strong> Which method is best suited for testing cause and effect?</p>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q2')">Survey</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q2')">Naturalistic observation</button>
+        <button class="quiz-option" onclick="quizFeedback(true, 'q2')">Experiment</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q2')">Case study</button>
+        <div class="feedback" id="q2">Choose an answer.</div>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Question 3:</strong> A correlation shows:</p>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q3')">Cause and effect</button>
+        <button class="quiz-option" onclick="quizFeedback(true, 'q3')">A relationship between variables</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q3')">That no variables are related</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q3')">That deception was used</button>
+        <div class="feedback" id="q3">Choose an answer.</div>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Question 4:</strong> What is the purpose of an IRB?</p>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q4')">To publish research findings</button>
+        <button class="quiz-option" onclick="quizFeedback(true, 'q4')">To review studies for ethical protections</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q4')">To select participants randomly</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q4')">To create pseudopsychology theories</button>
+        <div class="feedback" id="q4">Choose an answer.</div>
+      </div>
+    </section>
+
+    <section id="reflection">
+      <h2>8. Reflection: Think Like a Psychologist</h2>
+
+      <p>
+        Think about a claim you have heard about human behavior, personality, learning, mental health, or relationships.
+        In the box below, explain how you could evaluate that claim using critical thinking and the scientific method.
+      </p>
+
+      <label for="reflectionText"><strong>Your reflection:</strong></label>
+      <textarea id="reflectionText" class="reflection-box" placeholder="Example: I heard the claim that... I could evaluate it by asking..."></textarea>
+
+      <div class="button-row">
+        <button onclick="copyReflection()">Copy my reflection</button>
+        <button onclick="clearReflection()" class="secondary-button">Clear box</button>
+      </div>
+
+      <div class="feedback" id="copyFeedback">
+        Your reflection will stay on this page unless you copy it.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Module 1 Interactive Page: Scientific Thinking and Research Basics | Designed for Canvas iframe use
+  </footer>
+
+  <script>
+    const completedSections = new Set();
+
+    function markComplete(sectionNumber) {
+      completedSections.add(sectionNumber);
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const totalSections = 5;
+      const completed = completedSections.size;
+      const percent = (completed / totalSections) * 100;
+
+      document.getElementById("progressText").textContent =
+        completed + " of " + totalSections + " sections explored";
+
+      document.getElementById("progressFill").style.width = percent + "%";
+    }
+
+    function criticalFeedback(isCorrect) {
+      const feedback = document.getElementById("criticalFeedback");
+
+      if (isCorrect) {
+        feedback.className = "feedback correct";
+        feedback.innerHTML =
+          "<strong>Correct.</strong> Critical thinking means evaluating the evidence, considering bias, and looking for reasonable alternative explanations.";
+      } else {
+        feedback.className = "feedback incorrect";
+        feedback.innerHTML =
+          "<strong>Not quite.</strong> Critical thinking means neither accepting nor rejecting claims automatically. It means evaluating the evidence carefully.";
+      }
+    }
+
+    function sampleFeedback(isCorrect) {
+      const feedback = document.getElementById("sampleFeedback");
+
+      if (isCorrect) {
+        feedback.className = "feedback correct";
+        feedback.innerHTML =
+          "<strong>Correct.</strong> The 80 students are the sample, because they are the smaller group selected from the larger population.";
+      } else {
+        feedback.className = "feedback incorrect";
+        feedback.innerHTML =
+          "<strong>Try again.</strong> The population is the full group the researcher wants to study. The smaller group actually studied is the sample.";
+      }
+    }
+
+    function methodFeedback(isCorrect) {
+      const feedback = document.getElementById("methodFeedback");
+
+      if (isCorrect) {
+        feedback.className = "feedback correct";
+        feedback.innerHTML =
+          "<strong>Correct.</strong> This is an experiment because the researcher manipulates a variable and compares outcomes between groups.";
+      } else {
+        feedback.className = "feedback incorrect";
+        feedback.innerHTML =
+          "<strong>Not quite.</strong> Look for the manipulated variable and comparison between groups. Those are signs of an experiment.";
+      }
+    }
+
+    function ethicsFeedback(isCorrect) {
+      const feedback = document.getElementById("ethicsFeedback");
+
+      if (isCorrect) {
+        feedback.className = "feedback correct";
+        feedback.innerHTML =
+          "<strong>Correct.</strong> When deception is used, researchers must debrief participants afterward.";
+      } else {
+        feedback.className = "feedback incorrect";
+        feedback.innerHTML =
+          "<strong>Not quite.</strong> Ethical research requires participants to be debriefed when deception is involved.";
+      }
+    }
+
+    function quizFeedback(isCorrect, elementId) {
+      const feedback = document.getElementById(elementId);
+
+      if (isCorrect) {
+        feedback.className = "feedback correct";
+        feedback.innerHTML = "<strong>Correct.</strong> Nice work.";
+      } else {
+        feedback.className = "feedback incorrect";
+        feedback.innerHTML = "<strong>Try again.</strong> Review the section above and choose the best answer.";
+      }
+    }
+
+    function copyReflection() {
+      const text = document.getElementById("reflectionText").value;
+      const feedback = document.getElementById("copyFeedback");
+
+      if (!text.trim()) {
+        feedback.className = "feedback incorrect";
+        feedback.innerHTML = "<strong>Nothing copied yet.</strong> Type a reflection first.";
+        return;
+      }
+
+      navigator.clipboard.writeText(text).then(function() {
+        feedback.className = "feedback correct";
+        feedback.innerHTML = "<strong>Copied.</strong> You can now paste your response into Canvas if needed.";
+      }).catch(function() {
+        feedback.className = "feedback incorrect";
+        feedback.innerHTML = "<strong>Copy did not work.</strong> Highlight your text manually, then copy and paste it.";
+      });
+    }
+
+    function clearReflection() {
+      document.getElementById("reflectionText").value = "";
+      const feedback = document.getElementById("copyFeedback");
+      feedback.className = "feedback";
+      feedback.innerHTML = "Your reflection will stay on this page unless you copy it.";
+    }
+  </script>
+</body>
+</html>
